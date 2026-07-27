@@ -1,3 +1,19 @@
+#spring:
+#  application:
+#    name: deutsch-job-finder
+
 spring:
-  application:
-    name: deutsch-job-finder
+  datasource:
+    url: jdbc:postgresql://localhost:5432/jobfinder
+    username: jobfinder
+    password: localdev
+  jpa:
+    hibernate:
+      ddl-auto: validate   # not update/create — see note below
+    show-sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
