@@ -1,0 +1,13 @@
+package com.najee.deutsch_job_finder;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class DeutschJobFinderApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(DeutschJobFinderApplication.class, args);
+	}
+
+}
