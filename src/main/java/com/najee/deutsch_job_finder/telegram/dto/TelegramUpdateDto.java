@@ -1,4 +1,4 @@
-package com.najee.deutsch_job_finder.telegtam.dto;
+package com.najee.deutsch_job_finder.telegram.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;

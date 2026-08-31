@@ -1,10 +1,11 @@
-package com.najee.deutsch_job_finder.telegtam.dto;
+package com.najee.deutsch_job_finder.telegram.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record TelegramChatDto(
+public record TelegramUserDto(
         @JsonProperty("id") Long id,
-        @JsonProperty("type") String type
+        @JsonProperty("first_name") String firstName,
+        @JsonProperty("username") String username
 ) {}
