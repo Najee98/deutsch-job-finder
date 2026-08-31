@@ -20,3 +20,7 @@ management:
   endpoint:
     health:
       show-details: always
+
+telegram:
+  bot:
+    token: ${TELEGRAM_BOT_TOKEN}
