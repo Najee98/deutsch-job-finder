@@ -21,16 +21,19 @@ public class TelegramWebhookController {
     @PostMapping("/webhook/telegram")
     public void handleUpdate(@RequestBody TelegramUpdateDto update) {
         if (update.message() == null || update.message().text() == null) {
-            return; // non-text update (sticker, edited message, etc.) — ignore for now
+            return;
         }
 
         String text = update.message().text();
         Long chatId = update.message().chat().id();
+        String lowerText = text.toLowerCase();
 
-        if (text.toLowerCase().startsWith("/search")) {
+        if (lowerText.startsWith("/search")) {
             quickSearchService.handleSearch(chatId, text);
+        } else if (lowerText.startsWith("/details")) {
+            quickSearchService.handleDetails(chatId, text);
         } else {
-            quickSearchService.handleSearch(chatId, "/search"); // triggers usage message
+            quickSearchService.handleSearch(chatId, "/search");
         }
 
         log.info("Handled message from chat {}: {}", chatId, text);

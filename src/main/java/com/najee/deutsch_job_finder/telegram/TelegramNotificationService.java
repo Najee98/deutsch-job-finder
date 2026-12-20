@@ -19,8 +19,7 @@ public class TelegramNotificationService {
                 .uri("/sendMessage")
                 .body(Map.of(
                         "chat_id", chatId,
-                        "text", text,
-                        "parse_mode", "Markdown"
+                        "text", text
                 ))
                 .retrieve()
                 .toBodilessEntity();
